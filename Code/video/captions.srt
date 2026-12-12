@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:05,000
+GestureSense: recognising six hand gestures with classical OpenCV.
+
+2
+00:00:05,000 --> 00:00:09,500
+No MediaPipe and no pretrained models: every step is explainable image processing.
+
+3
+00:00:09,500 --> 00:00:12,700
+A Computer Vision final project by Nicholas Joe Sumantri, 11561322A.
+
+4
+00:00:12,700 --> 00:00:17,500
+Touchless interaction is useful when a keyboard or touchscreen is inconvenient.
+
+5
+00:00:17,500 --> 00:00:21,800
+Hands are a natural way to count, point and signal.
+
+6
+00:00:21,800 --> 00:00:26,600
+The goal: six static gestures from classical image processing only.
+
+7
+00:00:26,600 --> 00:00:31,000
+Fist, point, peace, three, four and open palm: zero to five extended fingers.
+
+8
+00:00:31,000 --> 00:00:38,100
+One pipeline handles all six gestures, with no per-gesture tuning.
+
+9
+00:00:38,100 --> 00:00:43,500
+Each frame is cropped to 4:3, resized to 960 by 720 and restricted to the hand region.
+
+10
+00:00:43,500 --> 00:00:48,000
+YCrCb and HSV thresholds build a skin mask; morphology removes speckle.
+
+11
+00:00:48,000 --> 00:00:52,900
+The largest contour is kept and tiny fragments are rejected.
+
+12
+00:00:52,900 --> 00:00:58,000
+The mask contains the hand while rejecting the wall and ceiling.
+
+13
+00:00:58,000 --> 00:01:03,900
+A distance transform estimates the palm centre and radius.
+
+14
+00:01:03,900 --> 00:01:09,500
+Fingertips are peaks along the contour, resampled by arc length.
+
+15
+00:01:09,500 --> 00:01:13,900
+Convexity defects mark the valleys between extended fingers.
+
+16
+00:01:13,900 --> 00:01:18,500
+The cues are fused; a 21-frame majority vote stabilises the count.
+
+17
+00:01:18,500 --> 00:01:24,500
+No tips means zero; otherwise the peaks and valleys determine the number.
+
+18
+00:01:24,500 --> 00:01:30,000
+The vote removes flicker and introduces a deliberate 0.7-second settling delay.
+
+19
+00:01:30,000 --> 00:01:33,360
+Confidence is the fraction of votes for the winning count.
+
+20
+00:01:33,360 --> 00:01:37,860
+Live demo: six gestures recorded with the native camera helper.
+
+21
+00:01:37,860 --> 00:01:44,360
+Fist: all fingers folded into the palm.
+
+22
+00:01:44,360 --> 00:01:50,860
+Point: the index finger extended, the others folded.
+
+23
+00:01:50,860 --> 00:01:57,360
+Peace: index and middle fingers in a V.
+
+24
+00:01:57,360 --> 00:02:03,860
+Three: index, middle and ring fingers extended.
+
+25
+00:02:03,860 --> 00:02:10,360
+Four: four fingers up with the thumb folded.
+
+26
+00:02:10,360 --> 00:02:16,860
+Open palm: all five digits extended and spread.
+
+27
+00:02:16,860 --> 00:02:19,360
+Six gestures, all recognised.
+
+28
+00:02:19,360 --> 00:02:25,000
+Results: 97.3 percent of all labelled frames were correct.
+
+29
+00:02:25,000 --> 00:02:31,190
+After the vote settles, 897 of 897 stable frames are correct: 100 percent.
+
+30
+00:02:31,190 --> 00:02:37,000
+Applications include presentation control and touchless media.
+
+31
+00:02:37,000 --> 00:02:43,000
+Assistive interaction and sign-language education are also natural fits.
+
+32
+00:02:43,000 --> 00:02:49,500
+Limitations: colour thresholds, a fixed ROI, upright pose and static gestures.
+
+33
+00:02:49,500 --> 00:02:56,000
+Future work: adaptive skin calibration, rotation normalisation and dynamic gestures.
+
+34
+00:02:56,000 --> 00:03:01,000
+Classical vision, real-time results.
+
+35
+00:03:01,000 --> 00:03:05,960
+GestureSense by Nicholas Joe Sumantri, student ID 11561322A.
